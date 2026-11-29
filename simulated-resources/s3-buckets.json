@@ -1,0 +1,20 @@
+[
+  {
+    "bucket_name": "secure-company-storage",
+    "public_access_blocked": true,
+    "encryption_enabled": true,
+    "versioning_enabled": true
+  },
+  {
+    "bucket_name": "insecure-company-backups",
+    "public_access_blocked": false,
+    "encryption_enabled": false,
+    "versioning_enabled": false
+  },
+  {
+    "bucket_name": "company-application-logs",
+    "public_access_blocked": true,
+    "encryption_enabled": true,
+    "versioning_enabled": false
+  }
+]

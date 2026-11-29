@@ -1,0 +1,32 @@
+[
+  {
+    "policy_name": "S3ReadOnlyPolicy",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": ["s3:GetObject"],
+        "Resource": "arn:aws:s3:::secure-company-storage/*"
+      }
+    ]
+  },
+  {
+    "policy_name": "OverlyPermissivePolicy",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "*",
+        "Resource": "*"
+      }
+    ]
+  },
+  {
+    "policy_name": "CloudWatchReadOnlyPolicy",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": ["logs:DescribeLogGroups"],
+        "Resource": "*"
+      }
+    ]
+  }
+]

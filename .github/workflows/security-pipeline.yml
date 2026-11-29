@@ -1,0 +1,57 @@
+name: Cloud Security Pipeline
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security-audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install boto3 pytest
+
+      - name: Run automated tests
+        run: python -m pytest tests -v
+
+      - name: Run cloud security audit
+        run: python src/security_audit.py
+
+      - name: Upload security report
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloud-security-report
+          path: reports/security-report.json
+                - name: Install Checkov
+        run: pip install checkov==3.1.47
+
+      - name: Scan hardened Terraform configuration
+        run: |
+          python -m checkov.main -d terraform/secure --framework terraform --compact --soft-fail
+
+      - name: Scan insecure Terraform configuration
+        run: |
+          python -m checkov.main -d terraform/insecure --framework terraform --compact --soft-fail
+
+      - name: Enforce baseline security controls
+        run: |
+          python -m checkov.main -d terraform/secure --framework terraform --check CKV2_AWS_6,CKV_AWS_21,CKV_AWS_19,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56
+
+                - name: Build Docker image
+        run: docker build -t cloud-security-scanner:1.0 .
+
+      - name: Test Docker container
+        run: docker run --rm --network none cloud-security-scanner:1.0

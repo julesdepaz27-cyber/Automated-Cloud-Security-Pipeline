@@ -1,0 +1,42 @@
+{
+    "environment": "Simulated AWS Environment",
+    "resources_scanned": 6,
+    "total_findings": 5,
+    "severity_summary": {
+        "CRITICAL": 1,
+        "HIGH": 2,
+        "MEDIUM": 2
+    },
+    "findings": [
+        {
+            "service": "S3",
+            "resource": "insecure-company-backups",
+            "severity": "HIGH",
+            "issue": "Public access protections disabled"
+        },
+        {
+            "service": "S3",
+            "resource": "insecure-company-backups",
+            "severity": "HIGH",
+            "issue": "Encryption disabled in simulated configuration"
+        },
+        {
+            "service": "S3",
+            "resource": "insecure-company-backups",
+            "severity": "MEDIUM",
+            "issue": "Bucket versioning disabled"
+        },
+        {
+            "service": "S3",
+            "resource": "company-application-logs",
+            "severity": "MEDIUM",
+            "issue": "Bucket versioning disabled"
+        },
+        {
+            "service": "IAM",
+            "resource": "OverlyPermissivePolicy",
+            "severity": "CRITICAL",
+            "issue": "Unrestricted IAM action permissions"
+        }
+    ]
+}
